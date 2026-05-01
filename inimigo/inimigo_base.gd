@@ -9,6 +9,7 @@ var marker_alvo: Marker2D
 var _speed: float = 80
 
 var _morto: bool = false
+var _para_checar_palavra: bool = false
 
 func _ready() -> void:
 	SignalBus.check_word.connect(self._check_word)
@@ -22,6 +23,8 @@ func _physics_process(delta: float) -> void:
 		_fail()
 
 func _check_word(param: String) -> void:
+	if _para_checar_palavra: return
+
 	var resultado: String = ""
 	for i in range(_palavra.length()):
 		var letra = _palavra[i]
@@ -33,6 +36,7 @@ func _check_word(param: String) -> void:
 	rl_palavra.text = resultado
 
 	if param.to_lower() == _palavra.to_lower():
+		_para_checar_palavra = true
 		SignalBus.word_completed.emit()
 		SignalBus.dispara_ataque.emit(self )
 
