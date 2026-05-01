@@ -159,15 +159,8 @@ func _show_retry() -> void:
 	label_fim_novo_record_combo.visible = novo_record_combo
 
 	canva_retry.visible = true
-	canva_retry.modulate.a = 0.0
-
-	var t: Tween = create_tween()
-	t.tween_property(canva_retry, "modulate:a", 1.0, 0.8).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 
 	_animar_titulo()
-
-	await get_tree().process_frame
-	await get_tree().process_frame
 
 	if novo_record_pontuacao:
 		_pulsar_label(label_fim_novo_record_pontuacao)

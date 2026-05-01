@@ -18,8 +18,8 @@ font_size = 80
 font_size = 36
 
 [sub_resource type="LabelSettings" id="LabelSettings_fim_record"]
-font_color = Color(1, 0.8, 0, 1)
 font_size = 28
+font_color = Color(1, 0.8, 0, 1)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cdxiw"]
 texture = ExtResource("3_o5c2j")
@@ -364,8 +364,9 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayerEndGame/CenterContainer"]
 custom_minimum_size = Vector2(520, 0)
-alignment = 1
+layout_mode = 2
 theme_override_constants/separation = 16
+alignment = 1
 
 [node name="LabelTitulo" type="Label" parent="CanvasLayerEndGame/CenterContainer/VBoxContainer"]
 layout_mode = 2
@@ -406,10 +407,10 @@ label_settings = SubResource("LabelSettings_fim_record")
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="CanvasLayerEndGame/CenterContainer/VBoxContainer"]
-layout_mode = 2
 custom_minimum_size = Vector2(0, 60)
-text = "Tentar Novamente"
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
+text = "Tentar Novamente"
 
 [node name="TimerCombo" type="Timer" parent="."]
 wait_time = 2.0
