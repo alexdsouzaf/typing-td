@@ -120,9 +120,10 @@ func _word_completed() -> void:
 	else:
 		timer_combo.start()
 
-	label_combo.modulate.a = 1
-	label_combo.text = "Combo " + str(_combo)
-	_efeito_combo()
+	if _combo >= 2:
+		label_combo.modulate.a = 1
+		label_combo.text = "Combo " + str(_combo)
+		_efeito_combo()
 	AudioManager.pitch_digitos = 0.0
 	AudioManager.pitch_acertos += 0.1
 	AudioManager.play_acerto()
