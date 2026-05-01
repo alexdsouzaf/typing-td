@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=4 uid="uid://b8ryycwk82g7t"]
+[gd_scene load_steps=12 format=4 uid="uid://b8ryycwk82g7t"]
 
 [ext_resource type="Script" uid="uid://dmxjg6dut2n2g" path="res://cena_principal/cena_principal.gd" id="1_q7gn6"]
 [ext_resource type="PackedScene" uid="uid://cx7rvs4vet0w1" path="res://spawn/marker_spawn.tscn" id="2_uca7b"]
@@ -10,6 +10,16 @@ font_size = 128
 
 [sub_resource type="LabelSettings" id="LabelSettings_uca7b"]
 font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_fim_titulo"]
+font_size = 80
+
+[sub_resource type="LabelSettings" id="LabelSettings_fim_normal"]
+font_size = 36
+
+[sub_resource type="LabelSettings" id="LabelSettings_fim_record"]
+font_color = Color(1, 0.8, 0, 1)
+font_size = 28
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cdxiw"]
 texture = ExtResource("3_o5c2j")
@@ -273,7 +283,7 @@ texture = ExtResource("3_o5c2j")
 [sub_resource type="TileSet" id="TileSet_op7ty"]
 sources/0 = SubResource("TileSetAtlasSource_cdxiw")
 
-[node name="CenaPrincipal" type="Node2D" node_paths=PackedStringArray("label_digitacao", "label_pontos", "marker_alvo", "canva_retry", "timer_combo", "label_combo")]
+[node name="CenaPrincipal" type="Node2D" node_paths=PackedStringArray("label_digitacao", "label_pontos", "marker_alvo", "canva_retry", "timer_combo", "label_combo", "label_fim_titulo", "label_fim_pontuacao", "label_fim_highscore", "label_fim_novo_record_pontuacao", "label_fim_melhor_combo", "label_fim_novo_record_combo")]
 script = ExtResource("1_q7gn6")
 label_digitacao = NodePath("CanvasLayerGameplayUI/LabelDigitacao")
 label_pontos = NodePath("CanvasLayerGameplayUI/LabelPontos")
@@ -281,6 +291,12 @@ marker_alvo = NodePath("MarkerAlvo")
 canva_retry = NodePath("CanvasLayerEndGame")
 timer_combo = NodePath("TimerCombo")
 label_combo = NodePath("CanvasLayerGameplayUI/LabelCombo")
+label_fim_titulo = NodePath("CanvasLayerEndGame/CenterContainer/VBoxContainer/LabelTitulo")
+label_fim_pontuacao = NodePath("CanvasLayerEndGame/CenterContainer/VBoxContainer/LabelPontuacaoFim")
+label_fim_highscore = NodePath("CanvasLayerEndGame/CenterContainer/VBoxContainer/LabelHighscore")
+label_fim_novo_record_pontuacao = NodePath("CanvasLayerEndGame/CenterContainer/VBoxContainer/LabelNovoRecordePontuacao")
+label_fim_melhor_combo = NodePath("CanvasLayerEndGame/CenterContainer/VBoxContainer/LabelMelhorCombo")
+label_fim_novo_record_combo = NodePath("CanvasLayerEndGame/CenterContainer/VBoxContainer/LabelNovoRecordeCombo")
 
 [node name="MarkerSpawn" parent="." node_paths=PackedStringArray("cena_principal") instance=ExtResource("2_uca7b")]
 position = Vector2(1186, 366)
@@ -331,19 +347,69 @@ label_settings = SubResource("LabelSettings_uca7b")
 [node name="CanvasLayerEndGame" type="CanvasLayer" parent="."]
 visible = false
 
-[node name="Button" type="Button" parent="CanvasLayerEndGame"]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
+[node name="FundoEscuro" type="ColorRect" parent="CanvasLayerEndGame"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Retry"
+color = Color(0, 0, 0, 0.75)
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayerEndGame"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayerEndGame/CenterContainer"]
+custom_minimum_size = Vector2(520, 0)
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="LabelTitulo" type="Label" parent="CanvasLayerEndGame/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_fim_titulo")
+horizontal_alignment = 1
+
+[node name="LabelPontuacaoFim" type="Label" parent="CanvasLayerEndGame/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Pontuação: 0"
+label_settings = SubResource("LabelSettings_fim_normal")
+horizontal_alignment = 1
+
+[node name="LabelHighscore" type="Label" parent="CanvasLayerEndGame/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Melhor Pontuação: 0"
+label_settings = SubResource("LabelSettings_fim_normal")
+horizontal_alignment = 1
+
+[node name="LabelNovoRecordePontuacao" type="Label" parent="CanvasLayerEndGame/CenterContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "🏆 Novo Recorde!!!"
+label_settings = SubResource("LabelSettings_fim_record")
+horizontal_alignment = 1
+
+[node name="LabelMelhorCombo" type="Label" parent="CanvasLayerEndGame/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Maior Combo: 0"
+label_settings = SubResource("LabelSettings_fim_normal")
+horizontal_alignment = 1
+
+[node name="LabelNovoRecordeCombo" type="Label" parent="CanvasLayerEndGame/CenterContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "🏆 Novo Recorde!!!"
+label_settings = SubResource("LabelSettings_fim_record")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayerEndGame/CenterContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 60)
+text = "Tentar Novamente"
+theme_override_font_sizes/font_size = 28
 
 [node name="TimerCombo" type="Timer" parent="."]
 wait_time = 2.0
@@ -356,5 +422,5 @@ tile_set = SubResource("TileSet_op7ty")
 [node name="mage" parent="." instance=ExtResource("4_cdxiw")]
 position = Vector2(102, 319)
 
-[connection signal="pressed" from="CanvasLayerEndGame/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayerEndGame/CenterContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="timeout" from="TimerCombo" to="." method="_on_timer_combo_timeout"]
