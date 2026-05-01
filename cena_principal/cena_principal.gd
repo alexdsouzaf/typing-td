@@ -77,6 +77,7 @@ func _get_word_difficulty() -> WordProvider.Difficulty:
 		_: return WordProvider.Difficulty.HARD
 
 func _ready() -> void:
+	SaveSystem.load_data()
 	SignalBus.word_completed.connect(self._word_completed)
 	SignalBus.fail.connect(self._fail)
 
@@ -152,7 +153,6 @@ func _show_retry() -> void:
 	if novo_record_combo:
 		SaveSystem.save_model.combo = combo_final
 	SaveSystem.save_data()
-
 	label_fim_pontuacao.text = "Pontuação: " + str(_pontos)
 	label_fim_highscore.text = "Melhor Pontuação: " + str(SaveSystem.save_model.highscore)
 	label_fim_melhor_combo.text = "Maior Combo: " + str(SaveSystem.save_model.combo)
