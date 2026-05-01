@@ -8,6 +8,13 @@ class_name CenaPrincipal
 @export var timer_combo: Timer
 @export var label_combo: Label
 
+@export var label_fim_titulo: Label
+@export var label_fim_pontuacao: Label
+@export var label_fim_highscore: Label
+@export var label_fim_novo_record_pontuacao: Label
+@export var label_fim_melhor_combo: Label
+@export var label_fim_novo_record_combo: Label
+
 @export var language: WordProvider.Language = WordProvider.Language.PT_BR
 
 var _pontos: int
@@ -70,6 +77,7 @@ func _get_word_difficulty() -> WordProvider.Difficulty:
 		_: return WordProvider.Difficulty.HARD
 
 func _ready() -> void:
+	SaveSystem.load_data()
 	SignalBus.word_completed.connect(self._word_completed)
 	SignalBus.fail.connect(self._fail)
 
@@ -120,6 +128,7 @@ func _word_completed() -> void:
 	AudioManager.play_acerto()
 
 func _fail() -> void:
+	if _acabou: return
 	_lifes -= 1
 	AudioManager.pitch_acertos = 0.0
 	if _lifes <= 0:
@@ -134,14 +143,45 @@ func _on_button_pressed() -> void:
 	_retry()
 
 func _show_retry() -> void:
-	canva_retry.visible = true
-	SaveSystem.save_model.combo = _maior_combo
-	SaveSystem.save_model.highscore = _pontos
+	var combo_final: int = max(_maior_combo, _combo)
+
+	var novo_record_pontuacao: bool = _pontos > SaveSystem.save_model.highscore
+	var novo_record_combo: bool = combo_final > SaveSystem.save_model.combo
+
+	if novo_record_pontuacao:
+		SaveSystem.save_model.highscore = _pontos
+	if novo_record_combo:
+		SaveSystem.save_model.combo = combo_final
 	SaveSystem.save_data()
+	label_fim_pontuacao.text = "Pontuação: " + str(_pontos)
+	label_fim_highscore.text = "Melhor Pontuação: " + str(SaveSystem.save_model.highscore)
+	label_fim_melhor_combo.text = "Maior Combo: " + str(SaveSystem.save_model.combo)
+	label_fim_novo_record_pontuacao.visible = novo_record_pontuacao
+	label_fim_novo_record_combo.visible = novo_record_combo
+
+	canva_retry.visible = true
+
+	_animar_titulo()
+
+	if novo_record_pontuacao:
+		_pulsar_label(label_fim_novo_record_pontuacao)
+	if novo_record_combo:
+		_pulsar_label(label_fim_novo_record_combo)
+
+func _animar_titulo() -> void:
+	var t: Tween = create_tween().set_loops()
+	t.tween_property(label_fim_titulo, "modulate", Color(1.0, 0.8, 0.2), 0.8).set_ease(Tween.EASE_IN_OUT)
+	t.tween_property(label_fim_titulo, "modulate", Color(1.0, 1.0, 1.0), 0.8).set_ease(Tween.EASE_IN_OUT)
+
+func _pulsar_label(label: Label) -> void:
+	label.pivot_offset = label.size / 2.0
+	var t: Tween = create_tween().set_loops()
+	t.tween_property(label, "scale", Vector2(1.15, 1.15), 0.5).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+	t.tween_property(label, "scale", Vector2(1.0, 1.0), 0.5).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 
 
 func _on_timer_combo_timeout() -> void:
-	_maior_combo = _combo
+	_maior_combo = max(_maior_combo, _combo)
 	_combo = 0
 	AudioManager.pitch_acertos = 0.0
 	_perde_efeito_combo()
