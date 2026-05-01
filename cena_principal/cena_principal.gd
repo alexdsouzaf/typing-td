@@ -8,22 +8,73 @@ class_name CenaPrincipal
 @export var timer_combo: Timer
 @export var label_combo: Label
 
+@export var language: WordProvider.Language = WordProvider.Language.PT_BR
+
 var _pontos: int
 var _lifes: int = 3
 
-var _dict_palavras: Array[String] = ["banana", "apple", "tree"]
+var _word_provider: WordProvider = WordProvider.new()
 
 var _acabou: bool = false
 
 var _combo: int = 0
 var _maior_combo: int = 0
 
+# Difficulty tiers driven by score:
+# Tier 0 ( 0– 4): easy words,   speed  80, quant 1, interval 3.0 s
+# Tier 1 ( 5– 9): easy words,   speed  90, quant 2, interval 2.5 s
+# Tier 2 (10–19): medium words,  speed 100, quant 2, interval 2.0 s
+# Tier 3 (20–29): medium words,  speed 120, quant 3, interval 1.5 s
+# Tier 4 (30+):   hard words,    speed 140, quant 3, interval 1.0 s
+const TIER_THRESHOLDS: Array[int] = [5, 10, 20, 30]
+
+var _tier: int = 0
+
+func _get_tier() -> int:
+	return _tier
+
+func _update_tier() -> void:
+	var new_tier: int = 0
+	for i in TIER_THRESHOLDS.size():
+		if _pontos >= TIER_THRESHOLDS[i]:
+			new_tier = i + 1
+	_tier = new_tier
+
+var quant_to_spawn: int:
+	get:
+		match _get_tier():
+			0: return 1
+			1, 2: return 2
+			_: return 3
+
+func get_enemy_speed() -> float:
+	match _get_tier():
+		0: return 80.0
+		1: return 90.0
+		2: return 100.0
+		3: return 120.0
+		_: return 140.0
+
+func get_spawn_interval() -> float:
+	match _get_tier():
+		0: return 3.0
+		1: return 2.5
+		2: return 2.0
+		3: return 1.5
+		_: return 1.0
+
+func _get_word_difficulty() -> WordProvider.Difficulty:
+	match _get_tier():
+		0, 1: return WordProvider.Difficulty.EASY
+		2, 3: return WordProvider.Difficulty.MEDIUM
+		_: return WordProvider.Difficulty.HARD
+
 func _ready() -> void:
 	SignalBus.word_completed.connect(self._word_completed)
 	SignalBus.fail.connect(self._fail)
 
 func pega_palavra() -> String:
-	return _dict_palavras.pick_random()
+	return _word_provider.get_word(language, _get_word_difficulty())
 
 func _input(event: InputEvent) -> void:
 	if _acabou: return
@@ -50,6 +101,7 @@ func _check_word() -> void:
 
 func _word_completed() -> void:
 	_pontos += 1
+	_update_tier()
 	_combo += 1
 	label_pontos.text = str(_pontos)
 	_efeito_ponto()
