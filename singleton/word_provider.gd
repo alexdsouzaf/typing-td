@@ -214,5 +214,18 @@ const _WORDS: Dictionary = {
 	}
 }
 
+var _remaining: Dictionary = {}
+
+func _refill(language: Language, difficulty: Difficulty) -> void:
+	var pool: Array = (_WORDS[language][difficulty] as Array).duplicate()
+	pool.shuffle()
+	if not _remaining.has(language):
+		_remaining[language] = {}
+	_remaining[language][difficulty] = pool
+
 func get_word(language: Language, difficulty: Difficulty) -> String:
-	return (_WORDS[language][difficulty] as Array).pick_random()
+	if not _remaining.has(language) or not _remaining[language].has(difficulty):
+		_refill(language, difficulty)
+	elif (_remaining[language][difficulty] as Array).is_empty():
+		_refill(language, difficulty)
+	return (_remaining[language][difficulty] as Array).pop_back()
