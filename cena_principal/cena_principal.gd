@@ -127,6 +127,7 @@ func _word_completed() -> void:
 	AudioManager.play_acerto()
 
 func _fail() -> void:
+	if _acabou: return
 	_lifes -= 1
 	AudioManager.pitch_acertos = 0.0
 	if _lifes <= 0:
