@@ -51,29 +51,24 @@ var quant_to_spawn: int:
 	get:
 		match _get_tier():
 			0: return 1
-			1, 2: return 2
-			_: return 3
+			_: return 2
 
 func get_enemy_speed() -> float:
 	match _get_tier():
 		0: return 80.0
 		1: return 90.0
-		2: return 100.0
-		3: return 120.0
-		_: return 140.0
+		_: return 100.0
 
 func get_spawn_interval() -> float:
 	match _get_tier():
 		0: return 3.0
 		1: return 2.5
-		2: return 2.0
-		3: return 1.5
-		_: return 1.0
+		_: return 2.0
 
 func _get_word_difficulty() -> WordProvider.Difficulty:
 	match _get_tier():
 		0, 1: return WordProvider.Difficulty.EASY
-		2, 3: return WordProvider.Difficulty.MEDIUM
+		2, 3, 4, 5: return WordProvider.Difficulty.MEDIUM
 		_: return WordProvider.Difficulty.HARD
 
 func _ready() -> void:
@@ -92,8 +87,6 @@ func _input(event: InputEvent) -> void:
 			label_digitacao.text = ""
 			AudioManager.pitch_digitos = 0.0
 			_check_word()
-		# elif event.keycode == KEY_SPACE:
-		# 	label_digitacao.text += " "
 		elif event.keycode == KEY_BACKSPACE && !label_digitacao.text.is_empty():
 			label_digitacao.text = label_digitacao.text.erase(label_digitacao.text.length() - 1, 1)
 			AudioManager.pitch_digitos -= 0.1
