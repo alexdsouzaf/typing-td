@@ -167,6 +167,7 @@ func _show_retry() -> void:
 	_animar_titulo()
 
 	await get_tree().process_frame
+	await get_tree().process_frame
 
 	if novo_record_pontuacao:
 		_pulsar_label(label_fim_novo_record_pontuacao)
