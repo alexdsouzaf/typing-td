@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://rt4v08be8h1b"]
+
+[ext_resource type="Script" uid="uid://d2uw8waph8uwu" path="res://inimigo/inimigo_base.gd" id="1_pvcac"]
+[ext_resource type="Texture2D" uid="uid://i3ln6ymypph6" path="res://icon.svg" id="2_opnuk"]
+
+[node name="InimigoBase" type="Node2D" node_paths=PackedStringArray("rl_palavra")]
+script = ExtResource("1_pvcac")
+rl_palavra = NodePath("RichTextLabel")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1, -1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_opnuk")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+offset_left = -110.0
+offset_top = -68.0
+offset_right = 106.0
+offset_bottom = -28.0
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1

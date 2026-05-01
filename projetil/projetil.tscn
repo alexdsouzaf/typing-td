@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://dkgxtudoklje"]
+
+[ext_resource type="Texture2D" uid="uid://brdp4jty8rba4" path="res://sprites/energyball_7.png" id="1_36hcj"]
+[ext_resource type="Script" uid="uid://m70gpfsip6jp" path="res://projetil/projetil.gd" id="1_kwfiw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f4m4w"]
+radius = 9.0
+
+[node name="Projetil" type="Area2D" node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_kwfiw")
+sprite = NodePath("Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_f4m4w")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_36hcj")

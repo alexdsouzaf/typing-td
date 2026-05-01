@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://d2ngo6x5te3cv"]
+
+[ext_resource type="Script" uid="uid://cbt476suufga2" path="res://singleton/save_system.gd" id="1_6gpvk"]
+
+[node name="SaveSystem" type="Node"]
+script = ExtResource("1_6gpvk")

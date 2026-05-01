@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://dy8vawq6wm0xc"]
+
+[ext_resource type="Script" uid="uid://cwhorp66h0v2s" path="res://audio_manager/audio_manager.gd" id="1_j0p2n"]
+
+[node name="AudioManager" type="Node" node_paths=PackedStringArray("audioPlayAcerto", "audioPlayErro", "audioPlayTyping")]
+script = ExtResource("1_j0p2n")
+audioPlayAcerto = NodePath("AudioAcerto")
+audioPlayErro = NodePath("AudioErro")
+audioPlayTyping = NodePath("AudioTyping")
+
+[node name="AudioAcerto" type="AudioStreamPlayer" parent="."]
+
+[node name="AudioErro" type="AudioStreamPlayer" parent="."]
+
+[node name="AudioSoundtrack" type="AudioStreamPlayer" parent="."]
+
+[node name="AudioTyping" type="AudioStreamPlayer" parent="."]

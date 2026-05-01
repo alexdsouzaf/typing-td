@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://cx7rvs4vet0w1"]
+
+[ext_resource type="Script" uid="uid://dtstxjvoyxcts" path="res://spawn/marker_spawn.gd" id="1_i63ia"]
+
+[node name="MarkerSpawn" type="Marker2D" node_paths=PackedStringArray("timer")]
+script = ExtResource("1_i63ia")
+timer = NodePath("TimerSpawn")
+
+[node name="TimerSpawn" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="TimerSpawn" to="." method="_on_timer_spawn_timeout"]

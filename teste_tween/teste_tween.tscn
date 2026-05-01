@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3 uid="uid://d3e1i584lcw2a"]
+
+[ext_resource type="Script" uid="uid://se7hvc54ob1m" path="res://teste_tween/teste_tween.gd" id="1_kcrdo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wowf2"]
+font_size = 52
+
+[node name="TesteTween" type="Control" node_paths=PackedStringArray("label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kcrdo")
+label = NodePath("Label")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 228.0
+offset_top = 300.0
+offset_right = 268.0
+offset_bottom = 345.0
+pivot_offset = Vector2(20, 20)
+text = "0"
+label_settings = SubResource("LabelSettings_wowf2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 495.0
+offset_top = 310.0
+offset_right = 548.0
+offset_bottom = 341.0
+theme_override_font_sizes/font_size = 32
+text = "efeito"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

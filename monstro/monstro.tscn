@@ -1,0 +1,111 @@
+[gd_scene load_steps=14 format=3 uid="uid://burpib14dbhlx"]
+
+[ext_resource type="Texture2D" uid="uid://dg2rpu053autp" path="res://sprites/monster_run.png" id="1_eyovo"]
+[ext_resource type="Script" uid="uid://d2uw8waph8uwu" path="res://inimigo/inimigo_base.gd" id="1_g0b00"]
+[ext_resource type="Texture2D" uid="uid://4yfxxidnstri" path="res://sprites/monster_poof.png" id="1_q4non"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mo7og"]
+atlas = ExtResource("1_q4non")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jmxla"]
+atlas = ExtResource("1_q4non")
+region = Rect2(16, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3artb"]
+atlas = ExtResource("1_q4non")
+region = Rect2(32, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ggbw"]
+atlas = ExtResource("1_q4non")
+region = Rect2(48, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q4non"]
+atlas = ExtResource("1_eyovo")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0b00"]
+atlas = ExtResource("1_eyovo")
+region = Rect2(16, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pt22o"]
+atlas = ExtResource("1_eyovo")
+region = Rect2(32, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7dadf"]
+atlas = ExtResource("1_eyovo")
+region = Rect2(48, 0, 16, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1g3wk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mo7og")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jmxla")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3artb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ggbw")
+}],
+"loop": false,
+"name": &"poof",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q4non")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0b00")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pt22o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7dadf")
+}],
+"loop": true,
+"name": &"run",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g0b00"]
+size = Vector2(20, 24.333334)
+
+[node name="Monstro" type="Node2D" node_paths=PackedStringArray("rl_palavra", "anim_sprite")]
+texture_filter = 1
+scale = Vector2(3, 3)
+script = ExtResource("1_g0b00")
+rl_palavra = NodePath("RichTextLabel")
+anim_sprite = NodePath("AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1g3wk")
+animation = &"poof"
+autoplay = "run"
+flip_h = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+offset_left = -52.666664
+offset_top = -28.0
+offset_right = 53.999992
+offset_bottom = -1.6666641
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 2.166667)
+shape = SubResource("RectangleShape2D_g0b00")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

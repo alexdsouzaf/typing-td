@@ -1,0 +1,31 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="typing-game"
+run/main_scene="uid://b8ryycwk82g7t"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+SignalBus="*res://singleton/signal_bus.gd"
+AudioManager="*res://audio_manager/audio_manager.tscn"
+SaveSystem="*res://singleton/SaveSystem.tscn"
+
+[gui]
+
+theme/custom_font="uid://crw058kppilpd"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
