@@ -33,7 +33,7 @@ var _maior_combo: int = 0
 # Tier 2 (10–19): medium words,  speed 100, quant 2, interval 2.0 s
 # Tier 3 (20–29): medium words,  speed 120, quant 3, interval 1.5 s
 # Tier 4 (30+):   hard words,    speed 140, quant 3, interval 1.0 s
-const TIER_THRESHOLDS: Array[int] = [5, 10, 20, 30]
+const TIER_THRESHOLDS: Array[int] = [5, 10, 20, 30, 40, 50]
 
 var _tier: int = 0
 
@@ -56,8 +56,12 @@ var quant_to_spawn: int:
 func get_enemy_speed() -> float:
 	match _get_tier():
 		0: return 80.0
-		1: return 90.0
-		_: return 100.0
+		1: return 100.0
+		2: return 120.0
+		3: return 150.0
+		4: return 250.0
+		5: return 275.0
+		_: return 300.0
 
 func get_spawn_interval() -> float:
 	match _get_tier():
@@ -68,7 +72,8 @@ func get_spawn_interval() -> float:
 func _get_word_difficulty() -> WordProvider.Difficulty:
 	match _get_tier():
 		0, 1: return WordProvider.Difficulty.EASY
-		2, 3, 4, 5: return WordProvider.Difficulty.MEDIUM
+		2: return WordProvider.Difficulty.MEDIUM
+		3: return WordProvider.Difficulty.HARD
 		_: return WordProvider.Difficulty.HARD
 
 func _ready() -> void:
