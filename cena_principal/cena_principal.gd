@@ -5,7 +5,6 @@ class_name CenaPrincipal
 @export var label_pontos: Label
 @export var marker_alvo: Marker2D
 @export var canva_retry: CanvasLayer
-@export var timer_combo: Timer
 @export var label_combo: Label
 
 @export var label_fim_titulo: Label
@@ -113,11 +112,6 @@ func _word_completed() -> void:
 	_efeito_ponto()
 	label_digitacao.text = ""
 
-	if timer_combo.is_stopped():
-		timer_combo.start()
-	else:
-		timer_combo.start()
-
 	if _combo >= 2:
 		label_combo.modulate.a = 1
 		label_combo.text = "Combo " + str(_combo)
@@ -129,7 +123,10 @@ func _word_completed() -> void:
 func _fail() -> void:
 	if _acabou: return
 	_lifes -= 1
+	_maior_combo = max(_maior_combo, _combo)
+	_combo = 0
 	AudioManager.pitch_acertos = 0.0
+	_perde_efeito_combo()
 	if _lifes <= 0:
 		_acabou = true
 		_show_retry()
@@ -178,12 +175,6 @@ func _pulsar_label(label: Label) -> void:
 	t.tween_property(label, "scale", Vector2(1.15, 1.15), 0.5).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 	t.tween_property(label, "scale", Vector2(1.0, 1.0), 0.5).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 
-
-func _on_timer_combo_timeout() -> void:
-	_maior_combo = max(_maior_combo, _combo)
-	_combo = 0
-	AudioManager.pitch_acertos = 0.0
-	_perde_efeito_combo()
 
 func _efeito_combo() -> void:
 	if tween_combo_perde_efeito != null: tween_combo_perde_efeito.kill()
