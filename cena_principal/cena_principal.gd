@@ -95,6 +95,7 @@ func _input(event: InputEvent) -> void:
 			label_digitacao.text = ""
 			AudioManager.pitch_digitos = 0.0
 			_check_word()
+			get_viewport().set_input_as_handled()
 		elif event.keycode == KEY_BACKSPACE && !label_digitacao.text.is_empty():
 			label_digitacao.text = label_digitacao.text.erase(label_digitacao.text.length() - 1, 1)
 			AudioManager.pitch_digitos -= 0.1

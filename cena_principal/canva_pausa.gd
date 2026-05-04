@@ -20,22 +20,20 @@ func mostrar() -> void:
 
 func _despausar() -> void:
 	visible = false
+	SaveSystem.save_data()
 	get_tree().paused = false
 
 func _on_slider_soundtrack_value_changed(value: float) -> void:
 	SaveSystem.save_model.volume_soundtrack = int(value)
 	AudioManager.apply_volumes()
-	SaveSystem.save_data()
 
 func _on_slider_sfx_value_changed(value: float) -> void:
 	SaveSystem.save_model.volume_sfx = int(value)
 	AudioManager.apply_volumes()
-	SaveSystem.save_data()
 
 func _on_slider_ui_value_changed(value: float) -> void:
 	SaveSystem.save_model.volume_ui = int(value)
 	AudioManager.apply_volumes()
-	SaveSystem.save_data()
 
 func _on_button_continuar_pressed() -> void:
 	_despausar()
