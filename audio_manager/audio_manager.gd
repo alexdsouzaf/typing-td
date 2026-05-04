@@ -29,9 +29,9 @@ func _apply_bus_volume(bus_name: String, value: int) -> void:
 		AudioServer.set_bus_volume_db(idx, linear_to_db(value / 10.0))
 
 func apply_volumes() -> void:
+	_apply_bus_volume("Master", SaveSystem.save_model.volume_master)
 	_apply_bus_volume("Soundtrack", SaveSystem.save_model.volume_soundtrack)
 	_apply_bus_volume("SFX", SaveSystem.save_model.volume_sfx)
-	_apply_bus_volume("UI", SaveSystem.save_model.volume_ui)
 
 func play_acerto() -> void:
 	audioPlayAcerto.pitch_scale = 0.5 + pitch_acertos

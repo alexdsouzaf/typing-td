@@ -424,9 +424,9 @@ text = "Tentar Novamente"
 process_mode = 3
 visible = false
 script = ExtResource("10_pausa")
+slider_master = NodePath("CenterContainer/VBoxContainer/HBoxMaster/SliderMaster")
 slider_soundtrack = NodePath("CenterContainer/VBoxContainer/HBoxSoundtrack/SliderSoundtrack")
 slider_sfx = NodePath("CenterContainer/VBoxContainer/HBoxSFX/SliderSFX")
-slider_ui = NodePath("CenterContainer/VBoxContainer/HBoxUI/SliderUI")
 
 [node name="FundoEscuroPausa" type="ColorRect" parent="CanvasLayerPausa"]
 anchors_preset = 15
@@ -461,6 +461,26 @@ text = "Configurações de Áudio"
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 
+[node name="HBoxMaster" type="HBoxContainer" parent="CanvasLayerPausa/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LabelMaster" type="Label" parent="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxMaster"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Volume Geral"
+theme_override_font_sizes/font_size = 24
+
+[node name="SliderMaster" type="HSlider" parent="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxMaster"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.0
+max_value = 10.0
+step = 1.0
+value = 10.0
+
 [node name="HBoxSoundtrack" type="HBoxContainer" parent="CanvasLayerPausa/CenterContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 16
@@ -493,26 +513,6 @@ text = "Efeitos Sonoros"
 theme_override_font_sizes/font_size = 24
 
 [node name="SliderSFX" type="HSlider" parent="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxSFX"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-min_value = 0.0
-max_value = 10.0
-step = 1.0
-value = 10.0
-
-[node name="HBoxUI" type="HBoxContainer" parent="CanvasLayerPausa/CenterContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="LabelUI" type="Label" parent="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxUI"]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-size_flags_vertical = 4
-text = "Sons de UI"
-theme_override_font_sizes/font_size = 24
-
-[node name="SliderUI" type="HSlider" parent="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxUI"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -583,7 +583,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("9_u6qvs")
 
 [connection signal="pressed" from="CanvasLayerEndGame/CenterContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="value_changed" from="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxMaster/SliderMaster" to="CanvasLayerPausa" method="_on_slider_master_value_changed"]
 [connection signal="value_changed" from="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxSoundtrack/SliderSoundtrack" to="CanvasLayerPausa" method="_on_slider_soundtrack_value_changed"]
 [connection signal="value_changed" from="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxSFX/SliderSFX" to="CanvasLayerPausa" method="_on_slider_sfx_value_changed"]
-[connection signal="value_changed" from="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxUI/SliderUI" to="CanvasLayerPausa" method="_on_slider_ui_value_changed"]
 [connection signal="pressed" from="CanvasLayerPausa/CenterContainer/VBoxContainer/ButtonContinuar" to="CanvasLayerPausa" method="_on_button_continuar_pressed"]
