@@ -2,16 +2,21 @@
 
 [ext_resource type="Script" uid="uid://cwhorp66h0v2s" path="res://audio_manager/audio_manager.gd" id="1_j0p2n"]
 
-[node name="AudioManager" type="Node" node_paths=PackedStringArray("audioPlayAcerto", "audioPlayErro", "audioPlayTyping")]
+[node name="AudioManager" type="Node" node_paths=PackedStringArray("audioPlayAcerto", "audioPlayErro", "audioPlayTyping", "audioPlaySoundtrack")]
 script = ExtResource("1_j0p2n")
 audioPlayAcerto = NodePath("AudioAcerto")
 audioPlayErro = NodePath("AudioErro")
 audioPlayTyping = NodePath("AudioTyping")
+audioPlaySoundtrack = NodePath("AudioSoundtrack")
 
 [node name="AudioAcerto" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
 
 [node name="AudioErro" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
 
 [node name="AudioSoundtrack" type="AudioStreamPlayer" parent="."]
+bus = &"Soundtrack"
 
 [node name="AudioTyping" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"

@@ -18,6 +18,21 @@ func _ready() -> void:
 	audioPlayAcerto.stream = audioAcerto
 	audioPlayTyping.stream = audioTyping
 
+func _apply_bus_volume(bus_name: String, value: int) -> void:
+	var idx: int = AudioServer.get_bus_index(bus_name)
+	if idx == -1:
+		return
+	if value == 0:
+		AudioServer.set_bus_mute(idx, true)
+	else:
+		AudioServer.set_bus_mute(idx, false)
+		AudioServer.set_bus_volume_db(idx, linear_to_db(value / 10.0))
+
+func apply_volumes() -> void:
+	_apply_bus_volume("Soundtrack", SaveSystem.save_model.volume_soundtrack)
+	_apply_bus_volume("SFX", SaveSystem.save_model.volume_sfx)
+	_apply_bus_volume("UI", SaveSystem.save_model.volume_ui)
+
 func play_acerto() -> void:
 	audioPlayAcerto.pitch_scale = 0.5 + pitch_acertos
 	audioPlayAcerto.play()

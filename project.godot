@@ -25,6 +25,10 @@ SaveSystem="*res://singleton/SaveSystem.tscn"
 
 theme/custom_font="uid://crw058kppilpd"
 
+[audio]
+
+buses/default_bus_layout="res://default_bus_layout.tres"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
