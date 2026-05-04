@@ -292,13 +292,12 @@ texture = ExtResource("3_o5c2j")
 [sub_resource type="TileSet" id="TileSet_op7ty"]
 sources/0 = SubResource("TileSetAtlasSource_cdxiw")
 
-[node name="CenaPrincipal" type="Node2D" node_paths=PackedStringArray("label_digitacao", "label_pontos", "marker_alvo", "canva_retry", "canva_pausa", "label_combo", "label_fim_titulo", "label_fim_pontuacao", "label_fim_highscore", "label_fim_novo_record_pontuacao", "label_fim_melhor_combo", "label_fim_novo_record_combo")]
+[node name="CenaPrincipal" type="Node2D" node_paths=PackedStringArray("label_digitacao", "label_pontos", "marker_alvo", "canva_retry", "label_combo", "label_fim_titulo", "label_fim_pontuacao", "label_fim_highscore", "label_fim_novo_record_pontuacao", "label_fim_melhor_combo", "label_fim_novo_record_combo")]
 script = ExtResource("1_q7gn6")
 label_digitacao = NodePath("CanvasLayerGameplayUI/LabelDigitacao")
 label_pontos = NodePath("CanvasLayerGameplayUI/LabelPontos")
 marker_alvo = NodePath("MarkerAlvo")
 canva_retry = NodePath("CanvasLayerEndGame")
-canva_pausa = NodePath("CanvasLayerPausa")
 label_combo = NodePath("CanvasLayerGameplayUI/LabelCombo")
 label_fim_titulo = NodePath("CanvasLayerEndGame/CenterContainer/VBoxContainer/LabelTitulo")
 label_fim_pontuacao = NodePath("CanvasLayerEndGame/CenterContainer/VBoxContainer/LabelPontuacaoFim")

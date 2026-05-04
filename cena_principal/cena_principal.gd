@@ -5,7 +5,6 @@ class_name CenaPrincipal
 @export var label_pontos: Label
 @export var marker_alvo: Marker2D
 @export var canva_retry: CanvasLayer
-@export var canva_pausa: CanvasLayer
 @export var label_combo: Label
 
 @export var label_fim_titulo: Label
@@ -79,6 +78,7 @@ func _get_word_difficulty() -> WordProvider.Difficulty:
 func _ready() -> void:
 	SaveSystem.load_data()
 	AudioManager.apply_volumes()
+	PauseManager.ativo = true
 	SignalBus.word_completed.connect(self._word_completed)
 	SignalBus.fail.connect(self._fail)
 
@@ -89,9 +89,7 @@ func _input(event: InputEvent) -> void:
 	if _acabou: return
 
 	if event is InputEventKey && event.is_pressed():
-		if event.keycode == KEY_ESCAPE:
-			_pausar()
-		elif event.keycode == KEY_TAB:
+		if event.keycode == KEY_TAB:
 			label_digitacao.text = ""
 			AudioManager.pitch_digitos = 0.0
 			_check_word()
@@ -108,10 +106,6 @@ func _input(event: InputEvent) -> void:
 
 func _check_word() -> void:
 	SignalBus.check_word.emit(label_digitacao.text)
-
-func _pausar() -> void:
-	canva_pausa.mostrar()
-	get_tree().paused = true
 
 func _word_completed() -> void:
 	_pontos += 1
@@ -138,6 +132,7 @@ func _fail() -> void:
 	_perde_efeito_combo()
 	if _lifes <= 0:
 		_acabou = true
+		PauseManager.ativo = false
 		_show_retry()
 
 
