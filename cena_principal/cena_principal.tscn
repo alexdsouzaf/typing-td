@@ -420,7 +420,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Tentar Novamente"
 
-[node name="CanvasLayerPausa" type="CanvasLayer" parent="."]
+[node name="CanvasLayerPausa" type="CanvasLayer" parent="." node_paths=PackedStringArray("slider_master", "slider_soundtrack", "slider_sfx")]
 process_mode = 3
 visible = false
 script = ExtResource("10_pausa")
@@ -457,8 +457,8 @@ horizontal_alignment = 1
 
 [node name="LabelConfigAudio" type="Label" parent="CanvasLayerPausa/CenterContainer/VBoxContainer"]
 layout_mode = 2
-text = "Configurações de Áudio"
 theme_override_font_sizes/font_size = 32
+text = "Configurações de Áudio"
 horizontal_alignment = 1
 
 [node name="HBoxMaster" type="HBoxContainer" parent="CanvasLayerPausa/CenterContainer/VBoxContainer"]
@@ -468,17 +468,14 @@ theme_override_constants/separation = 16
 [node name="LabelMaster" type="Label" parent="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxMaster"]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-size_flags_vertical = 4
-text = "Volume Geral"
 theme_override_font_sizes/font_size = 24
+text = "Volume Geral"
 
 [node name="SliderMaster" type="HSlider" parent="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxMaster"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-min_value = 0.0
 max_value = 10.0
-step = 1.0
 value = 10.0
 
 [node name="HBoxSoundtrack" type="HBoxContainer" parent="CanvasLayerPausa/CenterContainer/VBoxContainer"]
@@ -488,17 +485,14 @@ theme_override_constants/separation = 16
 [node name="LabelSoundtrack" type="Label" parent="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxSoundtrack"]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-size_flags_vertical = 4
-text = "Trilha Sonora"
 theme_override_font_sizes/font_size = 24
+text = "Trilha Sonora"
 
 [node name="SliderSoundtrack" type="HSlider" parent="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxSoundtrack"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-min_value = 0.0
 max_value = 10.0
-step = 1.0
 value = 10.0
 
 [node name="HBoxSFX" type="HBoxContainer" parent="CanvasLayerPausa/CenterContainer/VBoxContainer"]
@@ -508,17 +502,14 @@ theme_override_constants/separation = 16
 [node name="LabelSFX" type="Label" parent="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxSFX"]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-size_flags_vertical = 4
-text = "Efeitos Sonoros"
 theme_override_font_sizes/font_size = 24
+text = "Efeitos Sonoros"
 
 [node name="SliderSFX" type="HSlider" parent="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxSFX"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-min_value = 0.0
 max_value = 10.0
-step = 1.0
 value = 10.0
 
 [node name="ButtonContinuar" type="Button" parent="CanvasLayerPausa/CenterContainer/VBoxContainer"]
