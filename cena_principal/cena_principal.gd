@@ -80,6 +80,7 @@ func _ready() -> void:
 	AudioManager.apply_volumes()
 	SignalBus.word_completed.connect(self._word_completed)
 	SignalBus.fail.connect(self._fail)
+	# Pause until user starts game from the start screen
 	get_tree().paused = true
 
 func iniciar_jogo(lang: WordProvider.Language) -> void:

@@ -4,7 +4,6 @@ extends CanvasLayer
 @export var option_idioma: OptionButton
 
 func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS
 	_animar_titulo()
 
 func _animar_titulo() -> void:
