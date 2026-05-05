@@ -77,6 +77,8 @@ func _get_word_difficulty() -> WordProvider.Difficulty:
 
 func _ready() -> void:
 	SaveSystem.load_data()
+	AudioManager.apply_volumes()
+	PauseManager.ativo = true
 	SignalBus.word_completed.connect(self._word_completed)
 	SignalBus.fail.connect(self._fail)
 
@@ -87,10 +89,11 @@ func _input(event: InputEvent) -> void:
 	if _acabou: return
 
 	if event is InputEventKey && event.is_pressed():
-		if event.keycode == KEY_ESCAPE:
+		if event.keycode == KEY_TAB:
 			label_digitacao.text = ""
 			AudioManager.pitch_digitos = 0.0
 			_check_word()
+			get_viewport().set_input_as_handled()
 		elif event.keycode == KEY_BACKSPACE && !label_digitacao.text.is_empty():
 			label_digitacao.text = label_digitacao.text.erase(label_digitacao.text.length() - 1, 1)
 			AudioManager.pitch_digitos -= 0.1
@@ -129,6 +132,7 @@ func _fail() -> void:
 	_perde_efeito_combo()
 	if _lifes <= 0:
 		_acabou = true
+		PauseManager.ativo = false
 		_show_retry()
 
 
