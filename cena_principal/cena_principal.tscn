@@ -519,12 +519,11 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Continuar"
 
-[node name="CanvasLayerInicio" type="CanvasLayer" parent="." node_paths=PackedStringArray("label_titulo", "option_idioma")]
+[node name="CanvasLayerInicio" type="CanvasLayer" parent="." node_paths=PackedStringArray("label_titulo")]
 layer = 5
 process_mode = 3
 script = ExtResource("11_inicio")
 label_titulo = NodePath("CenterContainer/VBoxContainer/LabelTitulo")
-option_idioma = NodePath("CenterContainer/VBoxContainer/HBoxIdioma/OptionIdioma")
 
 [node name="FundoEscuroInicio" type="ColorRect" parent="CanvasLayerInicio"]
 anchors_preset = 15
@@ -553,27 +552,6 @@ theme_override_font_sizes/font_size = 80
 text = "TYPING TD"
 horizontal_alignment = 1
 
-[node name="HBoxIdioma" type="HBoxContainer" parent="CanvasLayerInicio/CenterContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 12
-alignment = 1
-
-[node name="LabelIdioma" type="Label" parent="CanvasLayerInicio/CenterContainer/VBoxContainer/HBoxIdioma"]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_font_sizes/font_size = 24
-text = "Idioma / Language:"
-
-[node name="OptionIdioma" type="OptionButton" parent="CanvasLayerInicio/CenterContainer/VBoxContainer/HBoxIdioma"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-item_count = 2
-popup/item_0/text = "Português (BR)"
-popup/item_0/id = 0
-popup/item_1/text = "English"
-popup/item_1/id = 1
-selected = 0
-
 [node name="ButtonIniciar" type="Button" parent="CanvasLayerInicio/CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
@@ -585,23 +563,19 @@ layout_mode = 2
 
 [node name="LabelComoJogar" type="Label" parent="CanvasLayerInicio/CenterContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Como Jogar / How to Play"
+theme_override_font_sizes/font_size = 32
+text = "Como Jogar"
 horizontal_alignment = 1
 
 [node name="LabelInstrucoes" type="Label" parent="CanvasLayerInicio/CenterContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 24
 autowrap_mode = 3
-text = "• Digite as palavras que aparecem na tela para destruir os inimigos.
-• Type the words appearing on screen to destroy the enemies.
-
-• BACKSPACE — apaga o último caractere / deletes the last character.
-• TAB — limpa e verifica a palavra / clears and checks the word.
-
-• Você tem 3 vidas. Não deixe os inimigos chegarem ao fim!
-• You have 3 lives. Don't let enemies reach the end!"
+text = "• Digite as palavras na tela para destruir os inimigos.
+• BACKSPACE — apaga o último caractere digitado.
+• TAB — confirma e verifica a palavra atual.
+• Você tem 3 vidas. Boa sorte!"
 horizontal_alignment = 1
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
