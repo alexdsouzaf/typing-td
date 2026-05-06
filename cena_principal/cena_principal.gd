@@ -78,9 +78,15 @@ func _get_word_difficulty() -> WordProvider.Difficulty:
 func _ready() -> void:
 	SaveSystem.load_data()
 	AudioManager.apply_volumes()
-	PauseManager.ativo = true
 	SignalBus.word_completed.connect(self._word_completed)
 	SignalBus.fail.connect(self._fail)
+	# Pause until user starts game from the start screen
+	get_tree().paused = true
+
+func iniciar_jogo(lang: WordProvider.Language) -> void:
+	language = lang
+	PauseManager.ativo = true
+	get_tree().paused = false
 
 func pega_palavra() -> String:
 	return _word_provider.get_word(language, _get_word_difficulty())
