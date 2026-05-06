@@ -98,8 +98,8 @@ func _input(event: InputEvent) -> void:
 			label_digitacao.text = label_digitacao.text.erase(label_digitacao.text.length() - 1, 1)
 			AudioManager.pitch_digitos -= 0.1
 			_check_word()
-		elif (event.unicode >= 65 && event.unicode <= 90) || (event.unicode >= 97 && event.unicode <= 122):
-			label_digitacao.text += OS.get_keycode_string(event.key_label)
+		elif (event.unicode >= 65 && event.unicode <= 90) || (event.unicode >= 97 && event.unicode <= 122) || (event.unicode >= 192 && event.unicode <= 255):
+			label_digitacao.text += char(event.unicode)
 			AudioManager.pitch_digitos += 0.1
 			AudioManager.play_typing()
 			_check_word()
