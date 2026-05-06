@@ -14,9 +14,8 @@ func _animar_titulo() -> void:
 	cor.tween_property(label_titulo, "modulate", Color(1.0, 1.0, 1.0), 0.8).set_ease(Tween.EASE_IN_OUT)
 
 	var rot: Tween = create_tween().set_loops()
-	rot.tween_property(label_titulo, "rotation_degrees", 5.0, 0.7).from(0.0).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+	rot.tween_property(label_titulo, "rotation_degrees", 5.0, 0.7).from(-5.0).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 	rot.tween_property(label_titulo, "rotation_degrees", -5.0, 0.7).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
-	rot.tween_property(label_titulo, "rotation_degrees", 0.0, 0.4).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 
 func _on_button_iniciar_pressed() -> void:
 	var cena: CenaPrincipal = get_parent()
