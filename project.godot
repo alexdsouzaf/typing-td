@@ -22,13 +22,13 @@ AudioManager="*res://audio_manager/audio_manager.tscn"
 SaveSystem="*res://singleton/SaveSystem.tscn"
 PauseManager="*res://singleton/pause_manager.gd"
 
-[internationalization]
-
-locale/translations=PackedStringArray("res://localization/localization.csv")
-
 [gui]
 
 theme/custom_font="uid://crw058kppilpd"
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://localization/localization.en.translation", "res://localization/localization.pt_BR.translation")
 
 [rendering]
 

@@ -646,6 +646,5 @@ texture = ExtResource("9_u6qvs")
 [connection signal="value_changed" from="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxSoundtrack/SliderSoundtrack" to="CanvasLayerPausa" method="_on_slider_soundtrack_value_changed"]
 [connection signal="value_changed" from="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxSFX/SliderSFX" to="CanvasLayerPausa" method="_on_slider_sfx_value_changed"]
 [connection signal="pressed" from="CanvasLayerPausa/CenterContainer/VBoxContainer/ButtonContinuar" to="CanvasLayerPausa" method="_on_button_continuar_pressed"]
-[connection signal="pressed" from="CanvasLayerInicio/CenterContainer/VBoxContainer/ButtonIniciar" to="CanvasLayerInicio" method="_on_button_iniciar_pressed"]
-
 [connection signal="item_selected" from="CanvasLayerInicio/CenterContainer/VBoxContainer/OptionButtonIdioma" to="CanvasLayerInicio" method="_on_option_button_idioma_item_selected"]
+[connection signal="pressed" from="CanvasLayerInicio/CenterContainer/VBoxContainer/ButtonIniciar" to="CanvasLayerInicio" method="_on_button_iniciar_pressed"]
