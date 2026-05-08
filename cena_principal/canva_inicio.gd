@@ -10,8 +10,28 @@ const _IDIOMAS: Dictionary = {
 const _LOCALES: Array[String] = ["pt_BR", "en"]
 
 func _ready() -> void:
+	_aplicar_locale_sistema()
 	await get_tree().process_frame
 	_animar_titulo()
+
+func _detectar_indice_locale_sistema() -> int:
+	var sistema: String = OS.get_locale()
+	# Exact match (e.g. "pt_BR")
+	var idx: int = _LOCALES.find(sistema)
+	if idx != -1:
+		return idx
+	# Language-prefix match (e.g. system "en_US" -> "en", "pt_PT" -> "pt_BR")
+	# split("_")[0] is safe even for locales without underscore (e.g. "en" -> ["en"])
+	var prefixo: String = sistema.split("_")[0]
+	for i in range(_LOCALES.size()):
+		if _LOCALES[i].split("_")[0] == prefixo:
+			return i
+	return 0
+
+func _aplicar_locale_sistema() -> void:
+	var idx: int = _detectar_indice_locale_sistema()
+	option_button_idioma.selected = idx
+	TranslationServer.set_locale(_LOCALES[idx])
 
 func _animar_titulo() -> void:
 	label_titulo.pivot_offset = label_titulo.size / 2.0
