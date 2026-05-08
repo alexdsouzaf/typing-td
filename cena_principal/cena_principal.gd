@@ -123,7 +123,7 @@ func _word_completed() -> void:
 
 	if _combo >= 2:
 		label_combo.modulate.a = 1
-		label_combo.text = "Combo " + str(_combo)
+		label_combo.text = tr("COMBO_PREFIXO") + str(_combo)
 		_efeito_combo()
 	AudioManager.pitch_digitos = 0.0
 	AudioManager.pitch_acertos += 0.1
@@ -159,9 +159,9 @@ func _show_retry() -> void:
 	if novo_record_combo:
 		SaveSystem.save_model.combo = combo_final
 	SaveSystem.save_data()
-	label_fim_pontuacao.text = "Pontuação: " + str(_pontos)
-	label_fim_highscore.text = "Melhor Pontuação: " + str(SaveSystem.save_model.highscore)
-	label_fim_melhor_combo.text = "Maior Combo: " + str(SaveSystem.save_model.combo)
+	label_fim_pontuacao.text = tr("PONTUACAO_PREFIXO") + str(_pontos)
+	label_fim_highscore.text = tr("MELHOR_PONTUACAO_PREFIXO") + str(SaveSystem.save_model.highscore)
+	label_fim_melhor_combo.text = tr("MAIOR_COMBO_PREFIXO") + str(SaveSystem.save_model.combo)
 	label_fim_novo_record_pontuacao.visible = novo_record_pontuacao
 	label_fim_novo_record_combo.visible = novo_record_combo
 

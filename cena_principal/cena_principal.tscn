@@ -341,7 +341,7 @@ offset_right = 24.0
 offset_bottom = 102.0
 grow_horizontal = 2
 pivot_offset = Vector2(20, 61)
-text = "0"
+text = "PONTOS_INICIAL"
 label_settings = SubResource("LabelSettings_q7gn6")
 
 [node name="LabelCombo" type="Label" parent="CanvasLayerGameplayUI"]
@@ -379,39 +379,39 @@ alignment = 1
 
 [node name="LabelTitulo" type="Label" parent="CanvasLayerEndGame/CenterContainer/VBoxContainer"]
 layout_mode = 2
-text = "GAME OVER"
+text = "GAME_OVER"
 label_settings = SubResource("LabelSettings_fim_titulo")
 horizontal_alignment = 1
 
 [node name="LabelPontuacaoFim" type="Label" parent="CanvasLayerEndGame/CenterContainer/VBoxContainer"]
 layout_mode = 2
-text = "Pontuação: 0"
+text = "PONTUACAO_LABEL"
 label_settings = SubResource("LabelSettings_fim_normal")
 horizontal_alignment = 1
 
 [node name="LabelHighscore" type="Label" parent="CanvasLayerEndGame/CenterContainer/VBoxContainer"]
 layout_mode = 2
-text = "Melhor Pontuação: 0"
+text = "MELHOR_PONTUACAO_LABEL"
 label_settings = SubResource("LabelSettings_fim_normal")
 horizontal_alignment = 1
 
 [node name="LabelNovoRecordePontuacao" type="Label" parent="CanvasLayerEndGame/CenterContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
-text = "🏆 Novo Recorde!!!"
+text = "NOVO_RECORDE"
 label_settings = SubResource("LabelSettings_fim_record")
 horizontal_alignment = 1
 
 [node name="LabelMelhorCombo" type="Label" parent="CanvasLayerEndGame/CenterContainer/VBoxContainer"]
 layout_mode = 2
-text = "Maior Combo: 0"
+text = "MAIOR_COMBO_LABEL"
 label_settings = SubResource("LabelSettings_fim_normal")
 horizontal_alignment = 1
 
 [node name="LabelNovoRecordeCombo" type="Label" parent="CanvasLayerEndGame/CenterContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
-text = "🏆 Novo Recorde!!!"
+text = "NOVO_RECORDE"
 label_settings = SubResource("LabelSettings_fim_record")
 horizontal_alignment = 1
 
@@ -419,7 +419,7 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "Tentar Novamente"
+text = "TENTAR_NOVAMENTE"
 
 [node name="CanvasLayerPausa" type="CanvasLayer" parent="." node_paths=PackedStringArray("slider_master", "slider_soundtrack", "slider_sfx")]
 process_mode = 3
@@ -459,7 +459,7 @@ horizontal_alignment = 1
 [node name="LabelConfigAudio" type="Label" parent="CanvasLayerPausa/CenterContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Configurações de Áudio"
+text = "CONFIG_AUDIO"
 horizontal_alignment = 1
 
 [node name="HBoxMaster" type="HBoxContainer" parent="CanvasLayerPausa/CenterContainer/VBoxContainer"]
@@ -470,7 +470,7 @@ theme_override_constants/separation = 16
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Volume Geral"
+text = "VOLUME_GERAL"
 
 [node name="SliderMaster" type="HSlider" parent="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxMaster"]
 layout_mode = 2
@@ -487,7 +487,7 @@ theme_override_constants/separation = 16
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Trilha Sonora"
+text = "TRILHA_SONORA"
 
 [node name="SliderSoundtrack" type="HSlider" parent="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxSoundtrack"]
 layout_mode = 2
@@ -504,7 +504,7 @@ theme_override_constants/separation = 16
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Efeitos Sonoros"
+text = "EFEITOS_SONOROS"
 
 [node name="SliderSFX" type="HSlider" parent="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxSFX"]
 layout_mode = 2
@@ -517,13 +517,14 @@ value = 10.0
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
-text = "Continuar"
+text = "CONTINUAR"
 
-[node name="CanvasLayerInicio" type="CanvasLayer" parent="." node_paths=PackedStringArray("label_titulo")]
+[node name="CanvasLayerInicio" type="CanvasLayer" parent="." node_paths=PackedStringArray("label_titulo", "option_button_idioma")]
 process_mode = 3
 layer = 5
 script = ExtResource("11_inicio")
 label_titulo = NodePath("CenterContainer/VBoxContainer/LabelTitulo")
+option_button_idioma = NodePath("CenterContainer/VBoxContainer/OptionButtonIdioma")
 
 [node name="FundoEscuroInicio" type="ColorRect" parent="CanvasLayerInicio"]
 anchors_preset = 15
@@ -549,14 +550,24 @@ alignment = 1
 [node name="LabelTitulo" type="Label" parent="CanvasLayerInicio/CenterContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 80
-text = "TYPING TD"
+text = "TITULO_JOGO"
 horizontal_alignment = 1
+
+[node name="OptionButtonIdioma" type="OptionButton" parent="CanvasLayerInicio/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+item_count = 2
+popup/item_0/text = "🇧🇷 Português (BR)"
+popup/item_0/id = 0
+popup/item_1/text = "🇺🇸 English"
+popup/item_1/id = 1
 
 [node name="ButtonIniciar" type="Button" parent="CanvasLayerInicio/CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
-text = "Iniciar"
+text = "INICIAR"
 
 [node name="SeparadorComoJogar" type="HSeparator" parent="CanvasLayerInicio/CenterContainer/VBoxContainer"]
 layout_mode = 2
@@ -564,17 +575,14 @@ layout_mode = 2
 [node name="LabelComoJogar" type="Label" parent="CanvasLayerInicio/CenterContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Como Jogar"
+text = "COMO_JOGAR"
 horizontal_alignment = 1
 
 [node name="LabelInstrucoes" type="Label" parent="CanvasLayerInicio/CenterContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 24
-text = "• Digite as palavras na tela para destruir os inimigos.
-• BACKSPACE — apaga o último caractere digitado.
-• TAB — confirma e verifica a palavra atual.
-• Você tem 3 vidas. Boa sorte!"
+text = "INSTRUCOES"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -638,4 +646,5 @@ texture = ExtResource("9_u6qvs")
 [connection signal="value_changed" from="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxSoundtrack/SliderSoundtrack" to="CanvasLayerPausa" method="_on_slider_soundtrack_value_changed"]
 [connection signal="value_changed" from="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxSFX/SliderSFX" to="CanvasLayerPausa" method="_on_slider_sfx_value_changed"]
 [connection signal="pressed" from="CanvasLayerPausa/CenterContainer/VBoxContainer/ButtonContinuar" to="CanvasLayerPausa" method="_on_button_continuar_pressed"]
+[connection signal="item_selected" from="CanvasLayerInicio/CenterContainer/VBoxContainer/OptionButtonIdioma" to="CanvasLayerInicio" method="_on_option_button_idioma_item_selected"]
 [connection signal="pressed" from="CanvasLayerInicio/CenterContainer/VBoxContainer/ButtonIniciar" to="CanvasLayerInicio" method="_on_button_iniciar_pressed"]
