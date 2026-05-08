@@ -1,0 +1,28 @@
+keys,pt_BR,en
+PONTOS_INICIAL,0,0
+GAME_OVER,GAME OVER,GAME OVER
+PONTUACAO_LABEL,"Pontuação: 0","Score: 0"
+PONTUACAO_PREFIXO,"Pontuação: ","Score: "
+MELHOR_PONTUACAO_LABEL,"Melhor Pontuação: 0","Best Score: 0"
+MELHOR_PONTUACAO_PREFIXO,"Melhor Pontuação: ","Best Score: "
+NOVO_RECORDE,"🏆 Novo Recorde!!!","🏆 New Record!!!"
+MAIOR_COMBO_LABEL,"Maior Combo: 0","Best Combo: 0"
+MAIOR_COMBO_PREFIXO,"Maior Combo: ","Best Combo: "
+COMBO_PREFIXO,"Combo ","Combo "
+TENTAR_NOVAMENTE,Tentar Novamente,Try Again
+PAUSADO,PAUSADO,PAUSED
+CONFIG_AUDIO,"Configurações de Áudio","Audio Settings"
+VOLUME_GERAL,"Volume Geral","Master Volume"
+TRILHA_SONORA,"Trilha Sonora","Soundtrack"
+EFEITOS_SONOROS,"Efeitos Sonoros","Sound Effects"
+CONTINUAR,Continuar,Continue
+TITULO_JOGO,TYPING TD,TYPING TD
+INICIAR,Iniciar,Start
+COMO_JOGAR,"Como Jogar","How to Play"
+INSTRUCOES,"• Digite as palavras na tela para destruir os inimigos.
+• BACKSPACE — apaga o último caractere digitado.
+• TAB — confirma e verifica a palavra atual.
+• Você tem 3 vidas. Boa sorte!","• Type the words on screen to destroy enemies.
+• BACKSPACE — erase the last typed character.
+• TAB — confirm and check the current word.
+• You have 3 lives. Good luck!"
