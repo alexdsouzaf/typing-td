@@ -519,11 +519,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "CONTINUAR"
 
-[node name="CanvasLayerInicio" type="CanvasLayer" parent="." node_paths=PackedStringArray("label_titulo")]
+[node name="CanvasLayerInicio" type="CanvasLayer" parent="." node_paths=PackedStringArray("label_titulo", "option_button_idioma")]
 process_mode = 3
 layer = 5
 script = ExtResource("11_inicio")
 label_titulo = NodePath("CenterContainer/VBoxContainer/LabelTitulo")
+option_button_idioma = NodePath("CenterContainer/VBoxContainer/OptionButtonIdioma")
 
 [node name="FundoEscuroInicio" type="ColorRect" parent="CanvasLayerInicio"]
 anchors_preset = 15
@@ -551,6 +552,16 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 80
 text = "TITULO_JOGO"
 horizontal_alignment = 1
+
+[node name="OptionButtonIdioma" type="OptionButton" parent="CanvasLayerInicio/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+item_count = 2
+popup/item_0/text = "🇧🇷 Português (BR)"
+popup/item_0/id = 0
+popup/item_1/text = "🇺🇸 English"
+popup/item_1/id = 1
 
 [node name="ButtonIniciar" type="Button" parent="CanvasLayerInicio/CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 64)
@@ -636,3 +647,5 @@ texture = ExtResource("9_u6qvs")
 [connection signal="value_changed" from="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxSFX/SliderSFX" to="CanvasLayerPausa" method="_on_slider_sfx_value_changed"]
 [connection signal="pressed" from="CanvasLayerPausa/CenterContainer/VBoxContainer/ButtonContinuar" to="CanvasLayerPausa" method="_on_button_continuar_pressed"]
 [connection signal="pressed" from="CanvasLayerInicio/CenterContainer/VBoxContainer/ButtonIniciar" to="CanvasLayerInicio" method="_on_button_iniciar_pressed"]
+
+[connection signal="item_selected" from="CanvasLayerInicio/CenterContainer/VBoxContainer/OptionButtonIdioma" to="CanvasLayerInicio" method="_on_option_button_idioma_item_selected"]
