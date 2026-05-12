@@ -325,6 +325,7 @@ cena_principal = NodePath("..")
 position = Vector2(215, 336)
 
 [node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
 
 [node name="CanvasLayerGameplayUI" type="CanvasLayer" parent="."]
 
