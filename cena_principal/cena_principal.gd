@@ -14,9 +14,9 @@ class_name CenaPrincipal
 @export var label_fim_melhor_combo: Label
 @export var label_fim_novo_record_combo: Label
 
-@export var heart_1: ColorRect
-@export var heart_2: ColorRect
-@export var heart_3: ColorRect
+@export var heart_1: TextureRect
+@export var heart_2: TextureRect
+@export var heart_3: TextureRect
 
 @export var language: WordProvider.Language = WordProvider.Language.PT_BR
 
