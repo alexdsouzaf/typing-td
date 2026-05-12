@@ -18,6 +18,8 @@ class_name CenaPrincipal
 @export var heart_2: TextureRect
 @export var heart_3: TextureRect
 
+@export var camera: Camera2D
+
 @export var language: WordProvider.Language = WordProvider.Language.PT_BR
 
 var _pontos: int
@@ -139,10 +141,22 @@ func _update_hearts() -> void:
 	heart_2.visible = _lifes >= 2
 	heart_3.visible = _lifes >= 3
 
+func _get_heart_por_indice(idx: int) -> TextureRect:
+	match idx:
+		1: return heart_1
+		2: return heart_2
+		3: return heart_3
+	return null
+
 func _fail() -> void:
 	if _acabou: return
 	_lifes -= 1
+	var coracao_perdido: TextureRect = _get_heart_por_indice(_lifes + 1)
 	_update_hearts()
+	if coracao_perdido != null:
+		coracao_perdido.visible = true
+		_animar_coracao_perdido(coracao_perdido)
+	_tremer_camera()
 	_maior_combo = max(_maior_combo, _combo)
 	_combo = 0
 	AudioManager.pitch_acertos = 0.0
@@ -220,3 +234,22 @@ func _efeito_ponto() -> void:
 	var pos_y_up = pos_y - 20
 	tween.tween_property(label_pontos, "position:y", pos_y_up, 0.1)
 	tween.tween_property(label_pontos, "position:y", pos_y, 0.1).from(pos_y_up)
+
+func _animar_coracao_perdido(heart: TextureRect) -> void:
+	heart.pivot_offset = heart.size / 2.0
+	var t: Tween = create_tween()
+	t.tween_property(heart, "rotation_degrees", -15.0, 0.05)
+	t.tween_property(heart, "rotation_degrees", 15.0, 0.10)
+	t.tween_property(heart, "rotation_degrees", -10.0, 0.08)
+	t.tween_property(heart, "rotation_degrees", 10.0, 0.08)
+	t.tween_property(heart, "rotation_degrees", 0.0, 0.05)
+	t.tween_callback(func(): if is_instance_valid(heart): heart.hide())
+
+func _tremer_camera() -> void:
+	if camera == null: return
+	var t: Tween = create_tween()
+	t.tween_property(camera, "offset", Vector2(-8.0, 0.0), 0.05)
+	t.tween_property(camera, "offset", Vector2(8.0, 0.0), 0.08)
+	t.tween_property(camera, "offset", Vector2(-5.0, 0.0), 0.06)
+	t.tween_property(camera, "offset", Vector2(5.0, 0.0), 0.06)
+	t.tween_property(camera, "offset", Vector2.ZERO, 0.05)
