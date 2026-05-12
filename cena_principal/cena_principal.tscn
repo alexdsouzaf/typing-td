@@ -1,7 +1,6 @@
 [gd_scene load_steps=22 format=4 uid="uid://b8ryycwk82g7t"]
 
 [ext_resource type="Script" uid="uid://dmxjg6dut2n2g" path="res://cena_principal/cena_principal.gd" id="1_q7gn6"]
-[ext_resource type="Texture2D" uid="uid://b71jy7lwjnpuo" path="res://sprites/Colors.png" id="12_colors"]
 [ext_resource type="PackedScene" uid="uid://cx7rvs4vet0w1" path="res://spawn/marker_spawn.tscn" id="2_uca7b"]
 [ext_resource type="Texture2D" uid="uid://c7w0v1u5g1vaw" path="res://sprites/tileset/FieldsTileset.png" id="3_o5c2j"]
 [ext_resource type="PackedScene" uid="uid://bcocwujey4eg5" path="res://mage/mage.tscn" id="4_cdxiw"]
@@ -12,12 +11,18 @@
 [ext_resource type="Texture2D" uid="uid://cwpaw738g0pm7" path="res://sprites/Tree1.png" id="9_u6qvs"]
 [ext_resource type="Script" uid="uid://dp5w1n3qk87xc" path="res://cena_principal/canva_pausa.gd" id="10_pausa"]
 [ext_resource type="Script" uid="uid://cxi2rmh5n8bfd" path="res://cena_principal/canva_inicio.gd" id="11_inicio"]
+[ext_resource type="Texture2D" uid="uid://b71jy7lwjnpuo" path="res://sprites/Colors.png" id="12_colors"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_q7gn6"]
 font_size = 128
 
 [sub_resource type="LabelSettings" id="LabelSettings_uca7b"]
 font_size = 48
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coracao"]
+atlas = ExtResource("12_colors")
+region = Rect2(96, 80, 16, 16)
+filter_clip = true
 
 [sub_resource type="LabelSettings" id="LabelSettings_fim_titulo"]
 font_size = 80
@@ -31,11 +36,6 @@ font_color = Color(1, 0.8, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_pausa_titulo"]
 font_size = 64
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_coracao"]
-atlas = ExtResource("12_colors")
-region = Rect2(96, 80, 16, 16)
-filter_clip = true
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cdxiw"]
 texture = ExtResource("3_o5c2j")
@@ -374,25 +374,25 @@ grow_horizontal = 0
 theme_override_constants/separation = 8
 
 [node name="Coracao1" type="TextureRect" parent="CanvasLayerGameplayUI/HBoxCoraces"]
+texture_filter = 1
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 texture = SubResource("AtlasTexture_coracao")
 expand_mode = 1
-stretch_mode = 0
 
 [node name="Coracao2" type="TextureRect" parent="CanvasLayerGameplayUI/HBoxCoraces"]
+texture_filter = 1
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 texture = SubResource("AtlasTexture_coracao")
 expand_mode = 1
-stretch_mode = 0
 
 [node name="Coracao3" type="TextureRect" parent="CanvasLayerGameplayUI/HBoxCoraces"]
+texture_filter = 1
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 texture = SubResource("AtlasTexture_coracao")
 expand_mode = 1
-stretch_mode = 0
 
 [node name="CanvasLayerEndGame" type="CanvasLayer" parent="."]
 visible = false
