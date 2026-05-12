@@ -14,6 +14,10 @@ class_name CenaPrincipal
 @export var label_fim_melhor_combo: Label
 @export var label_fim_novo_record_combo: Label
 
+@export var heart_1: TextureRect
+@export var heart_2: TextureRect
+@export var heart_3: TextureRect
+
 @export var language: WordProvider.Language = WordProvider.Language.PT_BR
 
 var _pontos: int
@@ -80,6 +84,7 @@ func _ready() -> void:
 	AudioManager.apply_volumes()
 	SignalBus.word_completed.connect(self._word_completed)
 	SignalBus.fail.connect(self._fail)
+	_update_hearts()
 	# Pause until user starts game from the start screen
 	get_tree().paused = true
 
@@ -129,9 +134,15 @@ func _word_completed() -> void:
 	AudioManager.pitch_acertos += 0.1
 	AudioManager.play_acerto()
 
+func _update_hearts() -> void:
+	heart_1.visible = _lifes >= 1
+	heart_2.visible = _lifes >= 2
+	heart_3.visible = _lifes >= 3
+
 func _fail() -> void:
 	if _acabou: return
 	_lifes -= 1
+	_update_hearts()
 	_maior_combo = max(_maior_combo, _combo)
 	_combo = 0
 	AudioManager.pitch_acertos = 0.0

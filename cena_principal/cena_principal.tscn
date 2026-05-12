@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://b8ryycwk82g7t"]
+[gd_scene load_steps=22 format=4 uid="uid://b8ryycwk82g7t"]
 
 [ext_resource type="Script" uid="uid://dmxjg6dut2n2g" path="res://cena_principal/cena_principal.gd" id="1_q7gn6"]
 [ext_resource type="PackedScene" uid="uid://cx7rvs4vet0w1" path="res://spawn/marker_spawn.tscn" id="2_uca7b"]
@@ -11,12 +11,18 @@
 [ext_resource type="Texture2D" uid="uid://cwpaw738g0pm7" path="res://sprites/Tree1.png" id="9_u6qvs"]
 [ext_resource type="Script" uid="uid://dp5w1n3qk87xc" path="res://cena_principal/canva_pausa.gd" id="10_pausa"]
 [ext_resource type="Script" uid="uid://cxi2rmh5n8bfd" path="res://cena_principal/canva_inicio.gd" id="11_inicio"]
+[ext_resource type="Texture2D" uid="uid://b71jy7lwjnpuo" path="res://sprites/Colors.png" id="12_colors"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_q7gn6"]
 font_size = 128
 
 [sub_resource type="LabelSettings" id="LabelSettings_uca7b"]
 font_size = 48
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coracao"]
+atlas = ExtResource("12_colors")
+region = Rect2(96, 80, 16, 16)
+filter_clip = true
 
 [sub_resource type="LabelSettings" id="LabelSettings_fim_titulo"]
 font_size = 80
@@ -293,7 +299,7 @@ texture = ExtResource("3_o5c2j")
 [sub_resource type="TileSet" id="TileSet_op7ty"]
 sources/0 = SubResource("TileSetAtlasSource_cdxiw")
 
-[node name="CenaPrincipal" type="Node2D" node_paths=PackedStringArray("label_digitacao", "label_pontos", "marker_alvo", "canva_retry", "label_combo", "label_fim_titulo", "label_fim_pontuacao", "label_fim_highscore", "label_fim_novo_record_pontuacao", "label_fim_melhor_combo", "label_fim_novo_record_combo")]
+[node name="CenaPrincipal" type="Node2D" node_paths=PackedStringArray("label_digitacao", "label_pontos", "marker_alvo", "canva_retry", "label_combo", "label_fim_titulo", "label_fim_pontuacao", "label_fim_highscore", "label_fim_novo_record_pontuacao", "label_fim_melhor_combo", "label_fim_novo_record_combo", "heart_1", "heart_2", "heart_3")]
 script = ExtResource("1_q7gn6")
 label_digitacao = NodePath("CanvasLayerGameplayUI/LabelDigitacao")
 label_pontos = NodePath("CanvasLayerGameplayUI/LabelPontos")
@@ -306,6 +312,9 @@ label_fim_highscore = NodePath("CanvasLayerEndGame/CenterContainer/VBoxContainer
 label_fim_novo_record_pontuacao = NodePath("CanvasLayerEndGame/CenterContainer/VBoxContainer/LabelNovoRecordePontuacao")
 label_fim_melhor_combo = NodePath("CanvasLayerEndGame/CenterContainer/VBoxContainer/LabelMelhorCombo")
 label_fim_novo_record_combo = NodePath("CanvasLayerEndGame/CenterContainer/VBoxContainer/LabelNovoRecordeCombo")
+heart_1 = NodePath("CanvasLayerGameplayUI/HBoxCoraces/Coracao1")
+heart_2 = NodePath("CanvasLayerGameplayUI/HBoxCoraces/Coracao2")
+heart_3 = NodePath("CanvasLayerGameplayUI/HBoxCoraces/Coracao3")
 
 [node name="MarkerSpawn" parent="." node_paths=PackedStringArray("cena_principal") instance=ExtResource("2_uca7b")]
 position = Vector2(1196, 313)
@@ -352,6 +361,38 @@ offset_right = 138.0
 offset_bottom = 132.0
 pivot_offset = Vector2(42, 36)
 label_settings = SubResource("LabelSettings_uca7b")
+
+[node name="HBoxCoraces" type="HBoxContainer" parent="CanvasLayerGameplayUI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -166.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 58.0
+grow_horizontal = 0
+theme_override_constants/separation = 8
+
+[node name="Coracao1" type="TextureRect" parent="CanvasLayerGameplayUI/HBoxCoraces"]
+texture_filter = 1
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("AtlasTexture_coracao")
+expand_mode = 1
+
+[node name="Coracao2" type="TextureRect" parent="CanvasLayerGameplayUI/HBoxCoraces"]
+texture_filter = 1
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("AtlasTexture_coracao")
+expand_mode = 1
+
+[node name="Coracao3" type="TextureRect" parent="CanvasLayerGameplayUI/HBoxCoraces"]
+texture_filter = 1
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("AtlasTexture_coracao")
+expand_mode = 1
 
 [node name="CanvasLayerEndGame" type="CanvasLayer" parent="."]
 visible = false
