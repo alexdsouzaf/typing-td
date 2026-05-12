@@ -299,7 +299,7 @@ texture = ExtResource("3_o5c2j")
 [sub_resource type="TileSet" id="TileSet_op7ty"]
 sources/0 = SubResource("TileSetAtlasSource_cdxiw")
 
-[node name="CenaPrincipal" type="Node2D" node_paths=PackedStringArray("label_digitacao", "label_pontos", "marker_alvo", "canva_retry", "label_combo", "label_fim_titulo", "label_fim_pontuacao", "label_fim_highscore", "label_fim_novo_record_pontuacao", "label_fim_melhor_combo", "label_fim_novo_record_combo", "heart_1", "heart_2", "heart_3")]
+[node name="CenaPrincipal" type="Node2D" node_paths=PackedStringArray("label_digitacao", "label_pontos", "marker_alvo", "canva_retry", "label_combo", "label_fim_titulo", "label_fim_pontuacao", "label_fim_highscore", "label_fim_novo_record_pontuacao", "label_fim_melhor_combo", "label_fim_novo_record_combo", "heart_1", "heart_2", "heart_3", "camera")]
 script = ExtResource("1_q7gn6")
 label_digitacao = NodePath("CanvasLayerGameplayUI/LabelDigitacao")
 label_pontos = NodePath("CanvasLayerGameplayUI/LabelPontos")
@@ -315,6 +315,7 @@ label_fim_novo_record_combo = NodePath("CanvasLayerEndGame/CenterContainer/VBoxC
 heart_1 = NodePath("CanvasLayerGameplayUI/HBoxCoraces/Coracao1")
 heart_2 = NodePath("CanvasLayerGameplayUI/HBoxCoraces/Coracao2")
 heart_3 = NodePath("CanvasLayerGameplayUI/HBoxCoraces/Coracao3")
+camera = NodePath("Camera2D")
 
 [node name="MarkerSpawn" parent="." node_paths=PackedStringArray("cena_principal") instance=ExtResource("2_uca7b")]
 position = Vector2(1196, 313)
@@ -322,6 +323,8 @@ cena_principal = NodePath("..")
 
 [node name="MarkerAlvo" type="Marker2D" parent="."]
 position = Vector2(215, 336)
+
+[node name="Camera2D" type="Camera2D" parent="."]
 
 [node name="CanvasLayerGameplayUI" type="CanvasLayer" parent="."]
 
