@@ -318,11 +318,11 @@ heart_3 = NodePath("CanvasLayerGameplayUI/HBoxCoraces/Coracao3")
 camera = NodePath("Camera2D")
 
 [node name="MarkerSpawn" parent="." node_paths=PackedStringArray("cena_principal") instance=ExtResource("2_uca7b")]
-position = Vector2(1196, 313)
+position = Vector2(1196, 304)
 cena_principal = NodePath("..")
 
 [node name="MarkerAlvo" type="Marker2D" parent="."]
-position = Vector2(215, 336)
+position = Vector2(202, 297)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(576, 324)
@@ -636,7 +636,7 @@ tile_map_data = PackedByteArray("AAD3//z/AAAKAAkAAAD3//3/AAAKAAkAAAD3//7/AAAKAAk
 tile_set = SubResource("TileSet_op7ty")
 
 [node name="mage" parent="." instance=ExtResource("4_cdxiw")]
-position = Vector2(198.00002, 310)
+position = Vector2(198.00002, 297)
 
 [node name="Tenda" type="Sprite2D" parent="."]
 texture_filter = 1

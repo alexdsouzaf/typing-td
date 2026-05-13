@@ -160,6 +160,7 @@ func _fail() -> void:
 	_maior_combo = max(_maior_combo, _combo)
 	_combo = 0
 	AudioManager.pitch_acertos = 0.0
+	AudioManager.play_erro()
 	_perde_efeito_combo()
 	if _lifes <= 0:
 		_acabou = true
