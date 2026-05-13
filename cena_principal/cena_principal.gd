@@ -84,6 +84,7 @@ func _get_word_difficulty() -> WordProvider.Difficulty:
 func _ready() -> void:
 	SaveSystem.load_data()
 	AudioManager.apply_volumes()
+	AudioManager.play_soundtrack()
 	SignalBus.word_completed.connect(self._word_completed)
 	SignalBus.fail.connect(self._fail)
 	_update_hearts()

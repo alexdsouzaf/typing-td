@@ -6,6 +6,7 @@ extends Node
 @export var audioPlaySoundtrack: AudioStreamPlayer
 
 var audioAcerto: Resource = preload("res://audios/Retro PickUp Coin 04_acerto.wav")
+var audioSoundtrack: Resource = preload("res://audios/SeeingDouble.wav")
 var audioErro: Resource = preload("res://audios/error_006_fail.ogg")
 var audioTyping: Resource = preload("res://audios/drop_001_typing.ogg")
 
@@ -17,6 +18,7 @@ func _ready() -> void:
 	audioPlayErro.stream = audioErro
 	audioPlayAcerto.stream = audioAcerto
 	audioPlayTyping.stream = audioTyping
+	audioPlaySoundtrack.stream = audioSoundtrack
 
 func _apply_bus_volume(bus_name: String, value: int) -> void:
 	var idx: int = AudioServer.get_bus_index(bus_name)
@@ -42,7 +44,7 @@ func play_erro() -> void:
 	audioPlayErro.play()
 
 func play_soundtrack() -> void:
-	pass
+	audioPlaySoundtrack.play()
 
 func play_typing() -> void:
 	audioPlayTyping.pitch_scale = 0.5 + pitch_digitos
