@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=4 uid="uid://b8ryycwk82g7t"]
+[gd_scene load_steps=22 format=4 uid="uid://b8ryycwk82g7t"]
 
 [ext_resource type="Script" uid="uid://dmxjg6dut2n2g" path="res://cena_principal/cena_principal.gd" id="1_q7gn6"]
 [ext_resource type="PackedScene" uid="uid://cx7rvs4vet0w1" path="res://spawn/marker_spawn.tscn" id="2_uca7b"]
@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://bb7ttxqilqfku" path="res://sprites/Log1.png" id="7_b0qqd"]
 [ext_resource type="Texture2D" uid="uid://cp4eowpiba0lp" path="res://sprites/Log2.png" id="8_u6qvs"]
 [ext_resource type="Texture2D" uid="uid://cwpaw738g0pm7" path="res://sprites/Tree1.png" id="9_u6qvs"]
-[ext_resource type="PackedScene" uid="uid://daf22ejw6nnqe" path="res://OBJETOS/lamp.tscn" id="9_ysdrb"]
 [ext_resource type="Script" uid="uid://dp5w1n3qk87xc" path="res://cena_principal/canva_pausa.gd" id="10_pausa"]
 [ext_resource type="Script" uid="uid://cxi2rmh5n8bfd" path="res://cena_principal/canva_inicio.gd" id="11_inicio"]
 [ext_resource type="Texture2D" uid="uid://b71jy7lwjnpuo" path="res://sprites/Colors.png" id="12_colors"]
@@ -645,7 +644,7 @@ position = Vector2(98, 215.00002)
 scale = Vector2(3, 3)
 texture = ExtResource("5_op7ty")
 
-[node name="Lamp" parent="." instance=ExtResource("9_ysdrb")]
+[node name="Lamp" parent="." instance=ExtResource("13_vhch5")]
 position = Vector2(295, 239)
 
 [node name="Log1" type="Sprite2D" parent="."]

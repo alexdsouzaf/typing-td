@@ -20,4 +20,5 @@ texture = ExtResource("1_3rpmc")
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
 position = Vector2(6.666667, -4.666667)
+energy = 0.6
 texture = SubResource("GradientTexture2D_vhch5")
