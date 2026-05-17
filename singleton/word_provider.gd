@@ -8,14 +8,13 @@ const _WORDS: Dictionary = {
 	Language.PT_BR: {
 		Difficulty.EASY: [
 			"sol", "lua", "mar", "rio", "mel", "paz", "rei", "lar",
-			"voz", "cor", "bem", "dom", "lei", "dia", "ser",
-			"ter", "ver", "por", "boa", "luz", "fio",
+			"voz", "cor", "bem", "dom", "lei", "dia",
+			"boa", "luz", "fio",
 			"tom", "boi", "sal",
-			"sim", "par", "mau", "fim", "bom", "nos", "ato",
+			"par", "mau", "fim", "bom", "ato",
 			"eco", "ela", "ele", "gas", "gol", "tio", "voo", "sai",
 			"rua", "era", "asa", "ego", "ira",
-			"oca",
-			"cru", "aro", "ave", "bar", "bis", "box",
+			"cru", "ave", "bar",
 			"cai", "cem",
 			"deu", "dez", "diz", "dor", "elo", "fax",
 			"gel", "giz",

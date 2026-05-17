@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://daf22ejw6nnqe" path="res://objetos/lamp.tscn" id="13_vhch5"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_q7gn6"]
-font_size = 128
+font_size = 56
 
 [sub_resource type="LabelSettings" id="LabelSettings_uca7b"]
 font_size = 48
@@ -594,7 +594,7 @@ alignment = 1
 
 [node name="LabelTitulo" type="Label" parent="CanvasLayerInicio/CenterContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 80
+theme_override_font_sizes/font_size = 64
 text = "TITULO_JOGO"
 horizontal_alignment = 1
 

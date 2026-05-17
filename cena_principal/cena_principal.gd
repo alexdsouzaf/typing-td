@@ -33,11 +33,6 @@ var _combo: int = 0
 var _maior_combo: int = 0
 
 # Difficulty tiers driven by score:
-# Tier 0 ( 0– 4): easy words,   speed  80, quant 1, interval 3.0 s
-# Tier 1 ( 5– 9): easy words,   speed  90, quant 2, interval 2.5 s
-# Tier 2 (10–19): medium words,  speed 100, quant 2, interval 2.0 s
-# Tier 3 (20–29): medium words,  speed 120, quant 3, interval 1.5 s
-# Tier 4 (30+):   hard words,    speed 140, quant 3, interval 1.0 s
 const TIER_THRESHOLDS: Array[int] = [5, 10, 20, 30, 40, 50]
 
 var _tier: int = 0
@@ -76,8 +71,8 @@ func get_spawn_interval() -> float:
 
 func _get_word_difficulty() -> WordProvider.Difficulty:
 	match _get_tier():
-		0, 1: return WordProvider.Difficulty.EASY
-		2: return WordProvider.Difficulty.MEDIUM
+		0: return WordProvider.Difficulty.EASY
+		1, 2: return WordProvider.Difficulty.MEDIUM
 		3: return WordProvider.Difficulty.HARD
 		_: return WordProvider.Difficulty.HARD
 
