@@ -1,32 +1,29 @@
 class_name WordProvider
 extends RefCounted
 
-enum Language { PT_BR, EN }
-enum Difficulty { EASY, MEDIUM, HARD }
+enum Language {PT_BR, EN}
+enum Difficulty {EASY, MEDIUM, HARD}
 
 const _WORDS: Dictionary = {
 	Language.PT_BR: {
 		Difficulty.EASY: [
 			"sol", "lua", "mar", "rio", "mel", "paz", "rei", "lar",
-			"voz", "cor", "bem", "dom", "lei", "dia", "dar", "ser",
+			"voz", "cor", "bem", "dom", "lei", "dia", "ser",
 			"ter", "ver", "por", "boa", "luz", "fio",
-			"tom", "boi", "cal", "sal", "vez",
+			"tom", "boi", "sal",
 			"sim", "par", "mau", "fim", "bom", "nos", "ato",
 			"eco", "ela", "ele", "gas", "gol", "tio", "voo", "sai",
-			"vai", "rua", "era", "foi", "asa", "ego", "faz", "ira",
-			"uns", "oca", "duo", "tua", "mas",
+			"rua", "era", "asa", "ego", "ira",
+			"oca",
 			"cru", "aro", "ave", "bar", "bis", "box",
 			"cai", "cem", "com",
 			"deu", "dez", "diz", "dor", "dos", "dou",
-			"eis", "elo", "fax", "fez", "for", "fui",
-			"gel", "giz", "jaz",
-			"kit", "leu", "lia", "mal",
-			"meu", "mil", "mim", "mix", "nem",
+			"elo", "fax",
+			"gel", "giz",
+			"kit", "mal",
+			"mil", "mix",
 			"noz", "nua", "num", "oba", "opa", "ovo", "pau",
-			"pop", "rum", "sei", "sem",
-			"seu", "som", "sua", "sul", "tal", "tem", "til",
-			"top", "uso", "vem",
-			"via", "viu", "voa", "vou"
+			"som", "sul",
 		],
 		Difficulty.MEDIUM: [
 			"vida", "amor", "casa", "bola", "gato", "mesa", "livro",
