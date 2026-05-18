@@ -603,9 +603,9 @@ custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 item_count = 2
-popup/item_0/text = "🇧🇷 Português (BR)"
+popup/item_0/text = "Português (BR)"
 popup/item_0/id = 0
-popup/item_1/text = "🇺🇸 English"
+popup/item_1/text = "English"
 popup/item_1/id = 1
 
 [node name="ButtonIniciar" type="Button" parent="CanvasLayerInicio/CenterContainer/VBoxContainer"]
@@ -689,6 +689,9 @@ blend_mode = 2
 
 [node name="Lamp2" parent="." instance=ExtResource("13_vhch5")]
 position = Vector2(891, 242)
+
+[node name="Lamp3" parent="." instance=ExtResource("13_vhch5")]
+position = Vector2(602, 239)
 
 [connection signal="pressed" from="CanvasLayerEndGame/CenterContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="value_changed" from="CanvasLayerPausa/CenterContainer/VBoxContainer/HBoxMaster/SliderMaster" to="CanvasLayerPausa" method="_on_slider_master_value_changed"]
